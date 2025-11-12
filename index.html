@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BOM Визитка</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        .card { background: linear-gradient(45deg, #ff6b6b, #4ecdc4); 
+                color: white; padding: 30px; border-radius: 15px; 
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 500px; 
+                margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <div class="card" id="visitingCard">
+        <h1 id="visitorName">BOM Визитка</h1>
+        <div id="visitorInfo"></div>
+    </div>
+
+    <script>
+        // Создаем BOM-визитку
+        const name = prompt("Введите ваше имя для визитки:") || "Аноним";
+        document.getElementById('visitorName').textContent = `Визитка: ${name}`;
+        
+        const infoDiv = document.getElementById('visitorInfo');
+        infoDiv.innerHTML = `
+            <p><strong>Системная информация:</strong></p>
+            <p>Экран: ${screen.width}×${screen.height}</p>
+            <p>Браузер: ${navigator.userAgent.split(') ')[0].split('(')[1]}</p>
+            <p>Язык: ${navigator.language}</p>
+            <p>Страница загружена: ${new Date().toLocaleString()}</p>
+        `;
+        
+        // Меняем цвет каждые 3 секунды
+        setInterval(() => {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.querySelector('.card').style.background = 
+                `linear-gradient(45deg, ${randomColor}, #${Math.floor(Math.random()*16777215).toString(16)})`;
+        }, 3000);
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>
